@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise CRM System | KalaGoon Business Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/crm.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-users-cog me-2"></i>CRM Pro Enterprise
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle"></i> Sales Manager
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+                <a class="nav-link" href="https://github.com/prathmeshcode/custom-crm-system" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar bg-light">
+                    <div class="sidebar-header p-3">
+                        <h6 class="text-dark mb-0">
+                            <i class="fas fa-tachometer-alt me-2"></i>CRM Dashboard
+                        </h6>
+                    </div>
+                    
+                    <div class="sidebar-nav">
+                        <a href="#dashboard" class="nav-item active">
+                            <i class="fas fa-chart-pie"></i> Overview
+                        </a>
+                        <a href="#contacts" class="nav-item">
+                            <i class="fas fa-address-book"></i> Contacts <span class="badge bg-primary ms-auto">847</span>
+                        </a>
+                        <a href="#leads" class="nav-item">
+                            <i class="fas fa-bullseye"></i> Leads <span class="badge bg-success ms-auto">23</span>
+                        </a>
+                        <a href="#opportunities" class="nav-item">
+                            <i class="fas fa-handshake"></i> Opportunities
+                        </a>
+                        <a href="#tasks" class="nav-item">
+                            <i class="fas fa-tasks"></i> Tasks <span class="badge bg-warning ms-auto">15</span>
+                        </a>
+                        <a href="#reports" class="nav-item">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content p-4">
+                    <!-- Header -->
+                    <div class="dashboard-header mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h2 class="fw-bold mb-1">CRM Dashboard Overview</h2>
+                                <p class="text-muted mb-0">
+                                    <i class="fas fa-calendar me-2"></i>Welcome back! Here's what's happening with your business today.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-primary" onclick="addNewContact()">
+                                        <i class="fas fa-plus me-2"></i>New Contact
+                                    </button>
+                                    <button class="btn btn-success" onclick="createTask()">
+                                        <i class="fas fa-tasks me-2"></i>Add Task
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <div class="kpi-icon bg-primary">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="kpi-actions">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="dropdown">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">View Details</a></li>
+                                                <li><a class="dropdown-item" href="#">Export Data</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3 class="kpi-value" data-target="847">0</h3>
+                                    <p class="kpi-label">Total Contacts</p>
+                                    <div class="kpi-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +12% from last month
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <div class="kpi-icon bg-success">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3 class="kpi-value" data-target="64">0</h3>
+                                    <p class="kpi-label">Active Deals</p>
+                                    <div class="kpi-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +8% from last month
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <div class="kpi-icon bg-warning">
+                                        <i class="fas fa-rupee-sign"></i>
+                                    </div>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3 class="kpi-value" data-target="2847000">₹0</h3>
+                                    <p class="kpi-label">Revenue (Monthly)</p>
+                                    <div class="kpi-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +18% from last month
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kpi-card">
+                                <div class="kpi-header">
+                                    <div class="kpi-icon bg-info">
+                                        <i class="fas fa-percentage"></i>
+                                    </div>
+                                </div>
+                                <div class="kpi-content">
+                                    <h3 class="kpi-value" data-target="73">0%</h3>
+                                    <p class="kpi-label">Conversion Rate</p>
+                                    <div class="kpi-trend positive">
+                                        <i class="fas fa-arrow-up"></i> +5% from last month
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Area -->
+                    <div class="row g-4 mb-4">
+                        <!-- Recent Contacts -->
+                        <div class="col-lg-8">
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-users me-2"></i>Recent Contacts
+                                    </h5>
+                                    <div class="card-actions">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="refreshContacts()">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-primary" onclick="addNewContact()">
+                                            <i class="fas fa-plus"></i> Add New
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Contact</th>
+                                                    <th>Company</th>
+                                                    <th>Status</th>
+                                                    <th>Last Contact</th>
+                                                    <th>Value</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="contactsTable">
+                                                <!-- Contacts will be loaded here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sales Pipeline -->
+                        <div class="col-lg-4">
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-funnel-dollar me-2"></i>Sales Pipeline
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="pipeline-stage" onclick="showStageDetails('prospect')">
+                                        <div class="stage-header">
+                                            <span class="stage-name">Prospects</span>
+                                            <span class="stage-count">24</span>
+                                        </div>
+                                        <div class="stage-bar">
+                                            <div class="stage-progress" style="width: 85%; background: #0d6efd;"></div>
+                                        </div>
+                                        <div class="stage-value">₹12,40,000</div>
+                                    </div>
+
+                                    <div class="pipeline-stage" onclick="showStageDetails('qualified')">
+                                        <div class="stage-header">
+                                            <span class="stage-name">Qualified</span>
+                                            <span class="stage-count">18</span>
+                                        </div>
+                                        <div class="stage-bar">
+                                            <div class="stage-progress" style="width: 70%; background: #198754;"></div>
+                                        </div>
+                                        <div class="stage-value">₹8,90,000</div>
+                                    </div>
+
+                                    <div class="pipeline-stage" onclick="showStageDetails('proposal')">
+                                        <div class="stage-header">
+                                            <span class="stage-name">Proposal</span>
+                                            <span class="stage-count">12</span>
+                                        </div>
+                                        <div class="stage-bar">
+                                            <div class="stage-progress" style="width: 60%; background: #ffc107;"></div>
+                                        </div>
+                                        <div class="stage-value">₹6,75,000</div>
+                                    </div>
+
+                                    <div class="pipeline-stage" onclick="showStageDetails('negotiation')">
+                                        <div class="stage-header">
+                                            <span class="stage-name">Negotiation</span>
+                                            <span class="stage-count">8</span>
+                                        </div>
+                                        <div class="stage-bar">
+                                            <div class="stage-progress" style="width: 45%; background: #fd7e14;"></div>
+                                        </div>
+                                        <div class="stage-value">₹4,20,000</div>
+                                    </div>
+
+                                    <div class="pipeline-stage" onclick="showStageDetails('closed')">
+                                        <div class="stage-header">
+                                            <span class="stage-name">Closed Won</span>
+                                            <span class="stage-count">15</span>
+                                        </div>
+                                        <div class="stage-bar">
+                                            <div class="stage-progress" style="width: 100%; background: #20c997;"></div>
+                                        </div>
+                                        <div class="stage-value">₹8,45,000</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tasks and Activities -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-6">
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-tasks me-2"></i>Pending Tasks
+                                    </h5>
+                                    <span class="badge bg-warning">15 Due Today</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-list" id="tasksList">
+                                        <!-- Tasks will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-chart-line me-2"></i>Recent Activities
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="activity-feed" id="activityFeed">
+                                        <!-- Activities will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Impact Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="impact-showcase">
+                                <div class="impact-header">
+                                    <h4 class="fw-bold mb-3">
+                                        <i class="fas fa-trophy me-2 text-warning"></i>
+                                        Business Impact: CRM Success Story
+                                    </h4>
+                                </div>
+                                
+                                <div class="row align-items-center">
+                                    <div class="col-lg-8">
+                                        <div class="impact-content">
+                                            <blockquote class="blockquote">
+                                                <p class="fs-5">"KalaGoon's custom CRM transformed how we manage our customer relationships. What used to take our sales team hours of manual work now happens automatically. Lead conversion improved by 45%, our sales cycle shortened by 30%, and we're managing 3x more customers with the same team size. The system pays for itself every month through improved efficiency and higher close rates."</p>
+                                                <footer class="blockquote-footer mt-3">
+                                                    <strong>Sanjay Patel</strong> <cite title="Source Title">Sales Director, InnovateTech Solutions</cite>
+                                                </footer>
+                                            </blockquote>
+                                            
+                                            <div class="row mt-4">
+                                                <div class="col-md-3">
+                                                    <div class="impact-metric text-center">
+                                                        <h3 class="text-success">45%</h3>
+                                                        <p class="mb-0">Better Lead Conversion</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="impact-metric text-center">
+                                                        <h3 class="text-primary">30%</h3>
+                                                        <p class="mb-0">Shorter Sales Cycle</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="impact-metric text-center">
+                                                        <h3 class="text-info">3x</h3>
+                                                        <p class="mb-0">More Customers Managed</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="impact-metric text-center">
+                                                        <h3 class="text-warning">85%</h3>
+                                                        <p class="mb-0">Time Savings</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-4 text-center">
+                                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=face" 
+                                             alt="Sales Director" class="rounded-circle mb-3" width="150" height="150">
+                                        <div class="contact-cta">
+                                            <a href="mailto:prathmeshdhote@gmail.com" class="btn btn-primary">
+                                                <i class="fas fa-envelope me-2"></i>Get Your CRM
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-3 mt-5">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        <strong>Built by KalaGoon Software Solutions Pvt. Ltd.</strong><br>
+                        <small>Custom CRM development and business automation solutions</small>
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="contact-info">
+                        <a href="mailto:prathmeshdhote@gmail.com" class="text-white text-decoration-none me-3">
+                            <i class="fas fa-envelope"></i> prathmeshdhote@gmail.com
+                        </a>
+                        <a href="tel:+919529169879" class="text-white text-decoration-none">
+                            <i class="fas fa-phone"></i> +91 95291 69879
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/crm.js"></script>
+</body>
+</html>
